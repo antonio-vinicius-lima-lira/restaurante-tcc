@@ -1,70 +1,59 @@
-# Getting Started with Create React App
+# Restaurantes perto de você
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicação web desenvolvida como **Trabalho de Conclusão de Curso (TCC)** em Engenharia da Computação, por **Antônio Vinicius Lima Lira**.
 
-## Available Scripts
+A aplicação usa a localização do navegador e a API do Google Maps para encontrar restaurantes próximos, mostrar cada um no mapa e exibir informações como avaliação, horário de funcionamento, endereço, telefone e rota até o local.
 
-In the project directory, you can run:
+## Funcionalidades
 
-### `npm start`
+- Lista de restaurantes próximos, com avaliação em estrelas, endereço e foto
+- Marcadores no mapa; ao clicar em um marcador, os detalhes do restaurante se abrem
+- Busca por nome, prato ou bairro (tecla Enter ou ícone de lupa)
+- Filtros: todos, abertos agora e mais bem avaliados
+- Carrossel com os destaques da região
+- Janela de detalhes com avaliação, horário, telefone clicável, site e botão "Como chegar"
+- Mensagens claras quando não há resultados, quando a busca falha ou quando a chave da API não está configurada
+- Layout responsivo: no celular, o mapa fica no topo e a lista logo abaixo
+- Janela "Sobre o projeto" no menu
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tecnologias
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- React 18
+- Redux e React Redux
+- styled-components
+- google-maps-react (Google Maps JavaScript API e Places API)
+- react-slick (carrossel), react-lottie (animação de carregamento) e Material Components
 
-### `npm test`
+## Como rodar localmente
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. Crie uma chave no [Google Cloud Console](https://console.cloud.google.com/) com a **Maps JavaScript API** e a **Places API** ativadas.
+2. Na raiz do projeto, crie um arquivo `.env` com:
 
-### `npm run build`
+   ```
+   REACT_APP_GOOGLE_API_KEY=sua_chave_aqui
+   ```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+3. Instale as dependências e inicie:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+   ```bash
+   npm install --legacy-peer-deps
+   npm start
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+4. Abra http://localhost:3000 e permita o acesso à localização.
 
-### `npm run eject`
+## Publicação
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+O projeto é publicado no GitHub Pages pelo fluxo em `.github/workflows/deploy.yml`, que gera o build a cada envio para o ramo `main`.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Para o mapa funcionar no site publicado, cadastre a chave em **Settings > Secrets and variables > Actions** com o nome `REACT_APP_GOOGLE_API_KEY`. Como a chave fica visível no navegador, restrinja-a no Google Cloud ao endereço do site (por exemplo, `https://antonio-vinicius-lima-lira.github.io/*`).
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Estrutura
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+src/
+  components/   Componentes reutilizáveis (cards, mapa, modal, textos)
+  pages/Home/   Página principal, com menu, busca, filtros e lista
+  redux/        Estado global dos restaurantes
+  theme.js      Cores, fontes e pontos de quebra do layout
+```
