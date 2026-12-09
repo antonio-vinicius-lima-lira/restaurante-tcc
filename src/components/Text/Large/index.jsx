@@ -1,9 +1,9 @@
 import { css } from 'styled-components';
 
 const TextLarge = css`
-  line-height: 29px;
-  font-size: 24px;
-  font-weight: bold;
+  line-height: 24px;
+  font-size: 19px;
+  font-weight: 700;
 `;
 
 export default TextLarge;
