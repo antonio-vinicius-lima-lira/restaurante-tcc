@@ -1,34 +1,37 @@
 import React, { useEffect } from 'react';
 
 import Portal from './Portal';
-import { Overlay, Dialog } from './styles';
+import { Overlay, Dialog, CloseButton } from './styles';
 
-const Modal = ({ children, open, onClose }) => {
+const Modal = ({ children, open, onClose, label }) => {
   useEffect(() => {
+    if (!open) return undefined;
+
     function onEsc(event) {
-      if (event.keyCode === 27) onClose();
+      if (event.key === 'Escape') onClose();
     }
     window.addEventListener('keydown', onEsc);
 
     return () => {
-      window.addEventListener('keydown', onEsc);
+      window.removeEventListener('keydown', onEsc);
     };
-  }, [onClose]);
+  }, [open, onClose]);
 
   if (!open) return null;
 
-  function onOverlayClick() {
-    onClose();
-  }
-
-  function onDialogClick(event) {
-    event.stopPropagation();
-  }
-
   return (
     <Portal>
-      <Overlay onClick={onOverlayClick}>
-        <Dialog onClick={onDialogClick}>{children}</Dialog>
+      <Overlay onClick={onClose}>
+        <Dialog
+          role="dialog"
+          aria-modal="true"
+          aria-label={label}
+          onClick={(event) => event.stopPropagation()}>
+          <CloseButton type="button" onClick={onClose} aria-label="Fechar">
+            ×
+          </CloseButton>
+          {children}
+        </Dialog>
       </Overlay>
     </Portal>
   );
