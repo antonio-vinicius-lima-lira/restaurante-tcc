@@ -1,12 +1,20 @@
 const theme = {
   colors: {
-    primary: '#6200ee',
-    background: '#00000014',
-    text: '#000000B3',
-    success: '#135E01',
+    primary: '#C2410C',
+    primaryDark: '#9A3412',
+    background: '#F5F5F4',
+    surface: '#FFFFFF',
+    border: '#E7E5E4',
+    text: '#1C1917',
+    textSoft: '#57534E',
+    success: '#15803D',
+    danger: '#B91C1C',
   },
   fonts: {
-    fontFamily: 'Roboto, sans-serif',
+    fontFamily: "'Roboto', 'Segoe UI', Arial, sans-serif",
+  },
+  breakpoints: {
+    mobile: '768px',
   },
 };
 
