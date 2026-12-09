@@ -32,6 +32,7 @@ import {
   ListHeader,
   Notice,
   MapArea,
+  MapPlaceholder,
   Details,
   DetailRow,
   Actions,
@@ -286,7 +287,14 @@ const Home = () => {
       </Container>
 
       <MapArea aria-label="Mapa de restaurantes">
-        {hasApiKey && <Map query={query} placeId={placeId} onSelect={openDetails} />}
+        {hasApiKey ? (
+          <Map query={query} placeId={placeId} onSelect={openDetails} />
+        ) : (
+          <MapPlaceholder>
+            <strong>O mapa aparece aqui</strong>
+            <span>Configure a chave da API do Google Maps para ver os restaurantes no mapa.</span>
+          </MapPlaceholder>
+        )}
       </MapArea>
 
       <Modal open={open} onClose={closeDetails} label="Detalhes do restaurante">

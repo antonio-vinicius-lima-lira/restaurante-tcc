@@ -207,7 +207,8 @@ export const AboutText = styled.div`
   font: 400 15px/1.6 ${({ theme }) => theme.fonts.fontFamily};
   color: ${({ theme }) => theme.colors.text};
 
-  p + p {
+  p + p,
+  ul + p {
     margin-top: 10px;
   }
 
@@ -218,5 +219,28 @@ export const AboutText = styled.div`
 
   li + li {
     margin-top: 4px;
+  }
+`;
+
+export const MapPlaceholder = styled.div`
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 24px;
+  text-align: center;
+  font: 400 15px/1.5 ${({ theme }) => theme.fonts.fontFamily};
+  color: ${({ theme }) => theme.colors.textSoft};
+  background-color: #e7e5e4;
+  background-image: radial-gradient(#d6d3d1 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+
+  strong {
+    font-size: 18px;
+    font-weight: 700;
+    color: ${({ theme }) => theme.colors.text};
   }
 `;
