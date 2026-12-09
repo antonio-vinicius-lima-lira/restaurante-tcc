@@ -11,12 +11,14 @@ const keyFrameLoading = keyframes`
 `;
 
 export const LoadingSkeleton = styled.div`
-  background-color: gray;
-  border-radius: 6px;
+  background-color: #d6d3d1;
+  border-radius: 8px;
   margin-bottom: 10px;
-  min-width: ${(props) => props.width};
-  height: ${(props) => props.height};
+  min-width: ${({ $width }) => $width};
+  height: ${({ $height }) => $height};
   animation: ${keyFrameLoading} 500ms infinite alternate;
 `;
 
-export default ({ width, height }) => <LoadingSkeleton width={width} height={height} />;
+const ImageSkeleton = ({ width, height }) => <LoadingSkeleton $width={width} $height={height} />;
+
+export default ImageSkeleton;
