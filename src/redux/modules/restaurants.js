@@ -1,11 +1,14 @@
 export const Types = {
   SET_RESTAURANTS: 'restaurants/SET_RESTAURANTS',
   SET_RESTAURANT: 'restaurants/SET_RESTAURANT',
+  SET_STATUS: 'restaurants/SET_STATUS',
 };
 
+// status: 'loading' | 'ok' | 'empty' | 'error'
 const initialState = {
   restaurants: [],
   restaurantSelected: null,
+  status: 'loading',
 };
 
 export default function reducer(state = initialState, action) {
@@ -14,6 +17,8 @@ export default function reducer(state = initialState, action) {
       return { ...state, restaurants: action.payload };
     case Types.SET_RESTAURANT:
       return { ...state, restaurantSelected: action.payload };
+    case Types.SET_STATUS:
+      return { ...state, status: action.payload };
     default:
       return state;
   }
@@ -30,5 +35,12 @@ export function setRestaurant(restaurant) {
   return {
     type: Types.SET_RESTAURANT,
     payload: restaurant,
+  };
+}
+
+export function setStatus(status) {
+  return {
+    type: Types.SET_STATUS,
+    payload: status,
   };
 }
